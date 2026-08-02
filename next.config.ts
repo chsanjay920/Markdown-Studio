@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["puppeteer", "@cantoo/pdf-lib"],
+  serverExternalPackages: ["puppeteer", "puppeteer-core", "@sparticuz/chromium", "@cantoo/pdf-lib"],
   experimental: {
     serverActions: {
       bodySizeLimit: "32mb",
