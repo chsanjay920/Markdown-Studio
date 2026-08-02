@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "src/app/api/export/pdf/route.ts": {
+      "memory": 1024,
+      "maxDuration": 60
+    },
+    "src/app/api/export/html/route.ts": {
+      "memory": 512,
+      "maxDuration": 30
+    }
+  }
+}

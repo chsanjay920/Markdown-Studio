@@ -29,6 +29,13 @@ Open [http://localhost:3000](http://localhost:3000).
 - Autosave, version history, command palette, brand kit
 - Export PDF / HTML / Markdown / Print
 
+## Vercel deploy
+
+PDF export on Vercel downloads Chromium at runtime (`@sparticuz/chromium-min`).
+Cold starts can take a bit longer the first time.
+
+Optional: set `CHROMIUM_PACK_URL` to your own hosted pack for faster downloads.
+
 ## Stack
 
 Next.js 15 · React 19 · TypeScript · Tailwind · shadcn/ui · CodeMirror · Puppeteer · Zustand

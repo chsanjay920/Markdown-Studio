@@ -9,6 +9,18 @@ const BASE_ARGS = [
   "--disable-gpu",
 ];
 
+/** Must match the installed `@sparticuz/chromium-min` major version. */
+const CHROMIUM_PACK_VERSION = "149.0.0";
+
+/**
+ * Remote Chromium pack for Vercel / Lambda.
+ * Override with CHROMIUM_PACK_URL if you host your own copy (faster cold starts).
+ */
+function chromiumPackUrl(): string {
+  if (process.env.CHROMIUM_PACK_URL) return process.env.CHROMIUM_PACK_URL;
+  return `https://github.com/Sparticuz/chromium/releases/download/v${CHROMIUM_PACK_VERSION}/chromium-v${CHROMIUM_PACK_VERSION}-pack.x64.tar`;
+}
+
 function isServerless(): boolean {
   return Boolean(
     process.env.AWS_LAMBDA_FUNCTION_NAME ||
@@ -54,16 +66,36 @@ async function resolveLocalExecutable(): Promise<string | undefined> {
   return unixCandidates.find((p) => existsSync(p));
 }
 
+let cachedServerlessPath: string | null = null;
+let serverlessDownload: Promise<string> | null = null;
+
+async function resolveServerlessExecutable(): Promise<string> {
+  if (cachedServerlessPath) return cachedServerlessPath;
+  if (!serverlessDownload) {
+    serverlessDownload = (async () => {
+      const chromium = (await import("@sparticuz/chromium-min")).default;
+      const path = await chromium.executablePath(chromiumPackUrl());
+      cachedServerlessPath = path;
+      return path;
+    })().catch((error: unknown) => {
+      serverlessDownload = null;
+      throw error;
+    });
+  }
+  return serverlessDownload;
+}
+
 /**
  * Launches headless Chromium for PDF rendering.
  * - Local: Puppeteer-bundled Chrome, then system Chrome/Edge
- * - Vercel/Lambda: @sparticuz/chromium
+ * - Vercel/Lambda: downloads Chromium pack via @sparticuz/chromium-min
  */
 export async function createServerClient(): Promise<Browser> {
+  const puppeteerCore = await import("puppeteer-core");
+
   if (isServerless()) {
-    const chromium = (await import("@sparticuz/chromium")).default;
-    const puppeteerCore = await import("puppeteer-core");
-    const executablePath = await chromium.executablePath();
+    const chromium = (await import("@sparticuz/chromium-min")).default;
+    const executablePath = await resolveServerlessExecutable();
     return puppeteerCore.default.launch({
       args: [...chromium.args, ...BASE_ARGS, "--single-process", "--no-zygote"],
       defaultViewport: { width: 1280, height: 720 },
@@ -80,7 +112,6 @@ export async function createServerClient(): Promise<Browser> {
     );
   }
 
-  const puppeteerCore = await import("puppeteer-core");
   return puppeteerCore.default.launch({
     executablePath,
     headless: true,
