@@ -15,7 +15,7 @@ export function ExportQueue() {
   if (active.length === 0) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 w-80 space-y-2">
+    <div className="fixed bottom-4 right-4 left-4 z-50 space-y-2 sm:left-auto sm:w-80">
       <div className="flex items-center justify-between px-1">
         <span className="text-xs font-medium text-muted-foreground">Exports</span>
         <Button type="button" variant="ghost" size="xs" onClick={clearFinished}>

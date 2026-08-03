@@ -24,11 +24,13 @@ export default function SettingsPage() {
 
   return (
     <AppShell title="Settings">
-      <div className="mx-auto max-w-2xl space-y-8 px-6 py-8">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Settings</h1>
-          <p className="mt-2 text-muted-foreground">Editor preferences and brand kit.</p>
-        </div>
+      <div className="mx-auto max-w-2xl space-y-8 px-4 py-6 sm:px-6 sm:py-8">
+        <header>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Settings</h1>
+          <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+            Editor preferences and brand kit.
+          </p>
+        </header>
 
         <section className="space-y-4 rounded-2xl border border-border/60 bg-background/60 p-5 backdrop-blur">
           <h2 className="text-sm font-semibold">Editor</h2>

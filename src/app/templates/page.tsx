@@ -14,13 +14,13 @@ export default function TemplatesPage() {
 
   return (
     <AppShell title="Templates">
-      <div className="mx-auto max-w-6xl space-y-10 px-6 py-8">
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Templates</h1>
-          <p className="mt-2 text-muted-foreground">
+      <div className="mx-auto max-w-6xl space-y-8 px-4 py-6 sm:space-y-10 sm:px-6 sm:py-8">
+        <header>
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Templates</h1>
+          <p className="mt-2 text-sm text-muted-foreground sm:text-base">
             Start from a polished starter, or pick a professional document theme.
           </p>
-        </div>
+        </header>
 
         <section>
           <h2 className="mb-4 text-sm font-semibold tracking-tight">Starter documents</h2>

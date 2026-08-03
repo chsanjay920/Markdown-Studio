@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import {
   Command,
   Download,
+  Menu,
   Moon,
   Plus,
   Search,
@@ -27,28 +28,43 @@ import { ImportButton } from "@/features/documents/import-button";
 interface AppNavbarProps {
   title?: string;
   showExport?: boolean;
+  showMenu?: boolean;
 }
 
-export function AppNavbar({ title, showExport }: AppNavbarProps) {
+export function AppNavbar({ title, showExport, showMenu = true }: AppNavbarProps) {
   const { setTheme } = useTheme();
   const setCommandPaletteOpen = useUiStore((s) => s.setCommandPaletteOpen);
   const setExportDialogOpen = useUiStore((s) => s.setExportDialogOpen);
+  const setMobileNavOpen = useUiStore((s) => s.setMobileNavOpen);
   const createDocument = useDocumentsStore((s) => s.createDocument);
   const router = useRouter();
 
   return (
-    <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border/60 bg-background/70 px-4 backdrop-blur-xl">
+    <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border/60 bg-background/70 px-3 backdrop-blur-xl sm:gap-3 sm:px-4">
+      {showMenu && (
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          className="md:hidden"
+          aria-label="Open menu"
+          onClick={() => setMobileNavOpen(true)}
+        >
+          <Menu className="size-4" />
+        </Button>
+      )}
+
       <div className="min-w-0 flex-1">
         {title ? (
-          <h1 className="truncate text-sm font-semibold tracking-tight">{title}</h1>
+          <p className="truncate text-sm font-semibold tracking-tight">{title}</p>
         ) : (
           <button
             type="button"
             onClick={() => setCommandPaletteOpen(true)}
-            className="flex w-full max-w-md items-center gap-2 rounded-lg border border-border/70 bg-muted/40 px-3 py-1.5 text-left text-sm text-muted-foreground transition hover:bg-muted/70"
+            className="flex w-full max-w-md items-center gap-2 rounded-lg border border-border/70 bg-muted/40 px-2.5 py-1.5 text-left text-sm text-muted-foreground transition hover:bg-muted/70 sm:px-3"
           >
-            <Search className="size-3.5" />
-            <span className="flex-1">Search documents, commands…</span>
+            <Search className="size-3.5 shrink-0" />
+            <span className="flex-1 truncate">Search…</span>
             <kbd className="hidden items-center gap-0.5 rounded border bg-background px-1.5 py-0.5 text-[10px] sm:inline-flex">
               <Command className="size-2.5" />K
             </kbd>
@@ -56,18 +72,37 @@ export function AppNavbar({ title, showExport }: AppNavbarProps) {
         )}
       </div>
 
-      <div className="flex items-center gap-1.5">
-        <ImportButton />
+      <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+        <div className="hidden sm:block">
+          <ImportButton />
+        </div>
         {showExport && (
-          <Button type="button" size="sm" onClick={() => setExportDialogOpen(true)}>
+          <Button
+            type="button"
+            size="sm"
+            className="hidden xs:inline-flex sm:inline-flex"
+            onClick={() => setExportDialogOpen(true)}
+          >
             <Download className="size-3.5" />
-            Export
+            <span className="hidden sm:inline">Export</span>
+          </Button>
+        )}
+        {showExport && (
+          <Button
+            type="button"
+            size="icon-sm"
+            className="sm:hidden"
+            aria-label="Export"
+            onClick={() => setExportDialogOpen(true)}
+          >
+            <Download className="size-3.5" />
           </Button>
         )}
         <Button
           type="button"
           size="sm"
           variant={showExport ? "outline" : "default"}
+          className="hidden sm:inline-flex"
           onClick={() => {
             void (async () => {
               const doc = await createDocument();
@@ -78,6 +113,22 @@ export function AppNavbar({ title, showExport }: AppNavbarProps) {
         >
           <Plus className="size-3.5" />
           New
+        </Button>
+        <Button
+          type="button"
+          size="icon-sm"
+          variant={showExport ? "outline" : "default"}
+          className="sm:hidden"
+          aria-label="New document"
+          onClick={() => {
+            void (async () => {
+              const doc = await createDocument();
+              toast.success("Document created");
+              router.push(`/editor/${doc.id}`);
+            })();
+          }}
+        >
+          <Plus className="size-3.5" />
         </Button>
 
         <DropdownMenu>
@@ -100,7 +151,7 @@ export function AppNavbar({ title, showExport }: AppNavbarProps) {
           </DropdownMenuContent>
         </DropdownMenu>
 
-        <Button type="button" variant="ghost" size="icon-sm" asChild>
+        <Button type="button" variant="ghost" size="icon-sm" asChild className="hidden sm:inline-flex">
           <Link href="/settings" aria-label="Settings">
             <span className="sr-only">Settings</span>
             <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2">

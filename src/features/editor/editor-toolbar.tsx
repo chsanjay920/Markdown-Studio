@@ -99,7 +99,7 @@ export function EditorToolbar({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center gap-0.5 border-b border-border/60 bg-background/60 px-2 py-1.5 backdrop-blur-xl",
+        "flex max-h-[40vh] flex-wrap items-center gap-0.5 overflow-y-auto border-b border-border/60 bg-background/60 px-2 py-1.5 backdrop-blur-xl sm:max-h-none",
         className,
       )}
     >

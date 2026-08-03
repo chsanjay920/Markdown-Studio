@@ -77,25 +77,25 @@ export function DashboardPage() {
     <AppShell>
       <div className="relative min-h-full overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(79,70,229,0.12),_transparent_55%),radial-gradient(ellipse_at_bottom_right,_rgba(14,165,233,0.08),_transparent_45%)]" />
-        <div className="relative mx-auto max-w-6xl space-y-10 px-6 py-8">
+        <div className="relative mx-auto max-w-6xl space-y-8 px-4 py-6 sm:space-y-10 sm:px-6 sm:py-8">
           {/* Hero */}
           <motion.section
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="rounded-3xl border border-border/60 bg-background/60 p-8 shadow-[0_20px_60px_rgba(15,18,34,0.08)] backdrop-blur-xl md:p-10"
+            className="rounded-2xl border border-border/60 bg-background/60 p-5 shadow-[0_20px_60px_rgba(15,18,34,0.08)] backdrop-blur-xl sm:rounded-3xl sm:p-8 md:p-10"
           >
-            <Badge variant="secondary" className="mb-4">
+            <Badge variant="secondary" className="mb-3 sm:mb-4">
               <Sparkles className="size-3" />
               Professional Markdown → PDF
             </Badge>
-            <h1 className="max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">
+            <h1 className="max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl md:text-5xl">
               Markdown Studio
             </h1>
-            <p className="mt-3 max-w-xl text-muted-foreground">
+            <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
               Write in Markdown. Preview live. Export pixel-perfect PDFs that match exactly what you see.
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-2 sm:mt-6">
               <Button size="lg" onClick={() => void createBlank()}>
                 <Plus className="size-4" />
                 New document
@@ -107,7 +107,7 @@ export function DashboardPage() {
           </motion.section>
 
           {/* Stats */}
-          <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <section aria-label="Workspace statistics" className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
             {[
               { label: "Documents", value: stats.documents, icon: FileText },
               { label: "Words written", value: stats.words.toLocaleString(), icon: BarChart3 },
@@ -304,10 +304,10 @@ export function DashboardPage() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.96 }}
           onClick={() => void createBlank()}
-          className="fixed bottom-6 right-6 z-40 flex size-14 items-center justify-center rounded-full bg-foreground text-background shadow-xl"
+          className="fixed bottom-20 right-4 z-40 flex size-12 items-center justify-center rounded-full bg-foreground text-background shadow-xl sm:bottom-6 sm:right-6 sm:size-14"
           aria-label="New document"
         >
-          <Plus className="size-6" />
+          <Plus className="size-5 sm:size-6" />
         </motion.button>
       </div>
     </AppShell>

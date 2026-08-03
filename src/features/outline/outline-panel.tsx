@@ -9,7 +9,7 @@ export function OutlinePanel() {
   const requestScrollToLine = useEditorStore((s) => s.requestScrollToLine);
 
   return (
-    <div className="flex h-full w-64 flex-col border-l border-border/60 bg-background/80 backdrop-blur-xl">
+    <div className="flex h-full w-full flex-col border-l border-border/60 bg-background/95 backdrop-blur-xl max-md:fixed max-md:inset-y-0 max-md:right-0 max-md:z-40 max-md:w-[min(100%,20rem)] max-md:shadow-2xl md:w-64">
       <div className="border-b border-border/60 px-3 py-2.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
         Outline
       </div>

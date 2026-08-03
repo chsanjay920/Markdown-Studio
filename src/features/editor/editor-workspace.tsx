@@ -42,6 +42,19 @@ export function EditorWorkspace() {
 
   useAutosave();
 
+  // On narrow screens, avoid cramped split view.
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const apply = () => {
+      if (mq.matches && useEditorStore.getState().viewMode === "split") {
+        setViewMode("editor");
+      }
+    };
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, [setViewMode]);
+
   const handleFiles = useCallback(
     async (files: File[]) => {
       if (!view || !document) return;

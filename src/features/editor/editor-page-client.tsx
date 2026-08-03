@@ -82,32 +82,52 @@ export function EditorPageClient() {
             className="h-8 max-w-md border-transparent bg-transparent text-sm font-semibold shadow-none focus-visible:border-border focus-visible:bg-background"
             placeholder="Document title"
           />
-          <div className="ml-auto flex items-center gap-1">
+          <div className="ml-auto flex items-center gap-0.5 overflow-x-auto">
             {(
               [
                 {
                   label: "Outline",
                   icon: ListTree,
                   active: outlineOpen,
-                  onClick: () => setOutlinePanelOpen(!outlineOpen),
+                  onClick: () => {
+                    setThemePanelOpen(false);
+                    setVersionPanelOpen(false);
+                    setAiPanelOpen(false);
+                    setOutlinePanelOpen(!outlineOpen);
+                  },
                 },
                 {
                   label: "Theme",
                   icon: Palette,
                   active: themeOpen,
-                  onClick: () => setThemePanelOpen(!themeOpen),
+                  onClick: () => {
+                    setOutlinePanelOpen(false);
+                    setVersionPanelOpen(false);
+                    setAiPanelOpen(false);
+                    setThemePanelOpen(!themeOpen);
+                  },
                 },
                 {
                   label: "Versions",
                   icon: History,
                   active: versionOpen,
-                  onClick: () => setVersionPanelOpen(!versionOpen),
+                  onClick: () => {
+                    setOutlinePanelOpen(false);
+                    setThemePanelOpen(false);
+                    setAiPanelOpen(false);
+                    setVersionPanelOpen(!versionOpen);
+                  },
                 },
                 {
                   label: "AI",
                   icon: Sparkles,
                   active: aiOpen,
-                  onClick: () => setAiPanelOpen(!aiOpen),
+                  onClick: () => {
+                    setOutlinePanelOpen(false);
+                    setThemePanelOpen(false);
+                    setVersionPanelOpen(false);
+                    setAiPanelOpen(!aiOpen);
+                  },
                 },
                 {
                   label: "Reading mode",
@@ -145,6 +165,19 @@ export function EditorPageClient() {
           <div className="min-w-0 flex-1">
             <EditorWorkspace />
           </div>
+          {(outlineOpen || themeOpen || versionOpen || aiOpen) && (
+            <button
+              type="button"
+              aria-label="Close panel"
+              className="fixed inset-0 z-30 bg-black/40 md:hidden"
+              onClick={() => {
+                setOutlinePanelOpen(false);
+                setThemePanelOpen(false);
+                setVersionPanelOpen(false);
+                setAiPanelOpen(false);
+              }}
+            />
+          )}
           {outlineOpen && <OutlinePanel />}
           {themeOpen && <ThemePanel />}
           {versionOpen && <VersionPanel />}
