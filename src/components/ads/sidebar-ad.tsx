@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ExternalLink, Megaphone } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getAdSenseClientId, getAdSenseSlotSidebar } from "@/lib/adsense";
 
 declare global {
   interface Window {
@@ -13,22 +14,6 @@ declare global {
 interface SidebarAdProps {
   collapsed?: boolean;
   className?: string;
-}
-
-/** AdSense expects `ca-pub-...` even if env only has `pub-...`. */
-function normalizeClientId(raw: string | undefined): string | undefined {
-  if (!raw) return undefined;
-  const trimmed = raw.trim();
-  if (!trimmed || trimmed.includes("xxxx")) return undefined;
-  if (trimmed.startsWith("ca-pub-")) return trimmed;
-  if (trimmed.startsWith("pub-")) return `ca-${trimmed}`;
-  return trimmed;
-}
-
-function isPlaceholderSlot(slot: string | undefined): boolean {
-  if (!slot) return true;
-  const trimmed = slot.trim();
-  return !trimmed || trimmed.includes("xxxx") || !/^\d+$/.test(trimmed);
 }
 
 function SponsorFallback() {
@@ -58,9 +43,9 @@ function SponsorFallback() {
  * Set NEXT_PUBLIC_ADSENSE_CLIENT and NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR to enable AdSense.
  */
 export function SidebarAd({ collapsed = false, className }: SidebarAdProps) {
-  const client = normalizeClientId(process.env.NEXT_PUBLIC_ADSENSE_CLIENT);
-  const slot = process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR?.trim();
-  const enabled = Boolean(client && slot && !isPlaceholderSlot(slot));
+  const client = getAdSenseClientId();
+  const slot = getAdSenseSlotSidebar();
+  const enabled = Boolean(client && slot);
   const insRef = useRef<HTMLModElement>(null);
   const pushed = useRef(false);
   const [failed, setFailed] = useState(false);

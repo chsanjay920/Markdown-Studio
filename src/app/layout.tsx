@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
-import { AdSenseScript } from "@/components/ads/adsense-script";
 import { JsonLd } from "@/components/seo/json-ld";
 import {
   SITE_DESCRIPTION,
@@ -11,6 +10,7 @@ import {
   absoluteUrl,
   getSiteUrl,
 } from "@/lib/seo";
+import { getAdSenseClientId, getAdSenseVerifyMeta } from "@/lib/adsense";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,6 +24,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
   display: "swap",
 });
+
+const adsenseClient = getAdSenseClientId();
+const adsenseVerifyMeta = getAdSenseVerifyMeta();
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
@@ -83,6 +86,13 @@ export const metadata: Metadata = {
   formatDetection: {
     telephone: false,
   },
+  ...(adsenseVerifyMeta
+    ? {
+        other: {
+          "google-adsense-account": adsenseVerifyMeta,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -95,6 +105,17 @@ export default function RootLayout({
       <head>
         <JsonLd />
         <link rel="icon" href="/favicon.ico" sizes="any" />
+        {/* Server-rendered so Google AdSense crawler can verify site ownership */}
+        {adsenseClient ? (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+            crossOrigin="anonymous"
+          />
+        ) : null}
+        {adsenseClient ? (
+          <meta name="google-adsense-account" content={adsenseClient} />
+        ) : null}
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
         <a
@@ -104,7 +125,6 @@ export default function RootLayout({
           Skip to content
         </a>
         <Providers>{children}</Providers>
-        <AdSenseScript />
       </body>
     </html>
   );
